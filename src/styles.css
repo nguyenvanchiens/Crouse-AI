@@ -537,3 +537,8 @@ fieldset:disabled .q-opt { cursor: default; }
 @media print {
   .site-header, .site-footer, .no-print, .toast, .old-cert { display: none !important; } body { background: #fff; } .plate { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* Kết quả in ra ngay dưới đoạn code trong bài đọc */
+.code-out { border-top: 1px dashed var(--rule); }
+.code-out span { display: block; padding: .5rem 1rem 0; color: var(--ink-2); font-size: .92rem; font-weight: 600; }
+.code-out pre { padding-top: .3rem; }

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "cf:preview": "wrangler dev",
     "deploy": "wrangler deploy",
-    "validate:lessons": "node scripts/validate-lessons.js"
+    "validate:lessons": "node scripts/validate-lessons.js",
+    "test:python": "node scripts/test-python.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.1.1",
+    "pyodide": "^314.0.8",
     "vite": "^8.3.1",
     "wrangler": "^4.141.0"
   }

@@ -16,12 +16,13 @@ export function CopyButton({ text, label = 'Sao chép' }) {
 
 const LANG = { python: 'Python', bash: 'Dòng lệnh', json: 'JSON', text: 'Văn bản', js: 'JavaScript' };
 
-export function CodeBlock({ code: raw, lang, caption }) {
+export function CodeBlock({ code: raw, lang, caption, out }) {
   const code = String(raw || '').replace(/^\n+|\s+$/g, '');
   return (
     <figure className="code">
       <div className="code-bar"><span>{LANG[lang] || lang || 'Code'}</span><CopyButton text={code} /></div>
       <pre tabIndex={0} aria-label="Đoạn code"><code>{lang === 'text' ? code : highlight(code)}</code></pre>
+      {out && <div className="code-out"><span>In ra</span><pre tabIndex={0} aria-label="Kết quả in ra">{out}</pre></div>}
       {caption && <Html as="figcaption" html={caption} />}
     </figure>
   );
