@@ -1,56 +1,57 @@
-import { useEffect } from 'react';
+// Xác nhận năng lực: chỉ mở cho chương đã đạt đủ bài, dự án và bài thi. Ghi kèm bằng chứng để người khác kiểm tra.
 import { Link } from 'react-router-dom';
-import { C, flat, COURSE_TITLE, lessonUrl, lessonNum, totalMinutes, fmtMin } from '../lib/course.js';
-import { progress, learner, useStore } from '../lib/store.js';
-import { BrandMark } from '../components/Visuals.jsx';
+import { C, exIds, flat } from '../lib/course.js';
+import { exams, exercises, learner, projects, reading, useStore } from '../lib/store.js';
+import { masterStatus, nextAction, trackStatus } from '../lib/status.js';
+import { useTitle } from '../lib/ui.jsx';
+import PROJECTS from '../data/projects.js';
+import { Bullet, Plate } from '../components/Route.jsx';
+import { Empty } from '../components/States.jsx';
 
-// Mã chứng nhận: băm FNV-1a từ tên và thời điểm hoàn thành
-function certCode(name, at) {
-  let h = 2166136261;
-  for (const ch of name + at) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
-  return 'TAI-' + (h >>> 0).toString(36).toUpperCase().padStart(7, '0');
-}
+// 27 bài của phiên bản trước: ai đã đọc hết vẫn giữ giấy xác nhận của mình
+const OLD = ['t1-b1', 't1-b2', 't1-b3', 't1-b4', 't1-b5', 't2-b1', 't2-b2', 't2-b3', 't2-b4', 't2-b5', 't2-b6', 't3-b1', 't3-b2', 't3-b3', 't3-b4', 't3-b5', 't4-b1', 't4-b2', 't4-b3', 't4-b4', 't4-b5', 't5-b1', 't5-b2', 't5-b3', 't5-b4', 't5-b5', 't5-b6'];
+const date = ms => new Date(ms).toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
 
 export default function Certificate() {
   useStore();
-  useEffect(() => { document.title = 'Chứng nhận hoàn thành | Tuyến AI'; }, []);
-  const at = progress.completedAt();
-
-  if (!at) {
-    const nxt = progress.next();
-    return (
-      <main id="main" className="wrap cert-page">
-        <div className="cert-locked">
-          <h1>Chứng nhận chưa được mở khoá</h1>
-          <p>Bạn còn {flat.length - progress.total()} bài nữa. Đánh dấu hoàn thành tất cả {flat.length} bài để nhận chứng nhận có tên mình.</p>
-          <Link className="btn btn-brand" to={lessonUrl(nxt.id)}>Học tiếp bài {lessonNum(nxt)}</Link>
-        </div>
-      </main>
-    );
-  }
-
-  const me = learner.get() || {};
-  const name = me.name || 'Học viên Tuyến AI';
-  const date = new Date(at).toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });
+  useTitle('Xác nhận năng lực');
+  const done = C.filter(t => trackStatus(t).complete);
+  const full = done.length === C.length;
+  const old = reading.legacy();
+  const readAll = OLD.every(id => old[id]);
+  const name = learner.name();
+  const next = nextAction();
+  const at = done.length ? Math.max(...done.map(t => Math.max(exams.get(t.id).passedAt, projects.get(t.id).passedAt))) : 0;
+  const masters = masterStatus().filter(m => m.complete);
 
   return (
-    <main id="main" className="wrap cert-page">
-      <div className="cert-tools">
-        <p>{!me.name && <>Chưa có tên trên chứng nhận. <Link to="/hoc-cua-toi">Thêm tên ở trang Học của tôi</Link>.</>}</p>
-        <button className="btn btn-dark" type="button" onClick={() => window.print()}>In hoặc lưu PDF</button>
-      </div>
-      <article className="certificate" aria-label="Chứng nhận hoàn thành">
-        <span className="frame" aria-hidden="true" />
-        <div className="top"><span className="brand"><BrandMark /><span>Tuyến AI</span></span><small>Mã chứng nhận: {certCode(name, at)}</small></div>
-        <div className="mid">
-          <small>Chứng nhận hoàn thành khóa học trao cho</small>
-          <div className="name">{name}</div>
-          <div className="course">{COURSE_TITLE}: hiểu, dùng thành thạo và tự xây ứng dụng AI</div>
-          <p className="desc">Đã hoàn thành {flat.length} bài học trong {C.length} chương ({fmtMin(totalMinutes())} nội dung): {C.map(t => t.title).join(', ')}.</p>
-        </div>
-        <div className="bottom"><div>Ngày hoàn thành<strong>{date}</strong></div><div style={{ textAlign: 'right' }}>Cấp bởi<strong>Tuyến AI</strong></div></div>
-        <div className="rails" aria-hidden="true">{C.map(t => <i key={t.id} style={{ background: t.color }} />)}</div>
-      </article>
+    <main id="main" className="wrap page narrow">
+      <header className="page-head no-print"><h1>Xác nhận năng lực</h1><p>Mở dần theo từng chương bạn đạt đủ ba phần: bài học, dự án và bài thi.</p></header>
+      {done.length > 0 ? (
+        <>
+          <Plate as="article" className="cert">
+            <p className="plate-top">Tuyến AI</p>
+            <h2>{full ? 'Đã hoàn thành toàn bộ lộ trình AI' : `Đã hoàn thành ${done.length}/${C.length} chương lộ trình AI`}</h2>
+            <p className="cert-name">{name || 'Chưa điền tên'}</p>
+            <ul>{done.map(t => {
+              const url = projects.get(t.id).vals?.[PROJECTS[t.id].link], link = /^https?:/.test(url || '') ? url : '';
+              return <li key={t.id}><Bullet track={t} size="sm" /><span><strong>{t.title}</strong><br />Thi {Math.round(exams.get(t.id).best * 100)}%, {t.lessons.flatMap(exIds).filter(exercises.passed).length} bài tập đạt, dự án “{PROJECTS[t.id].title}”{link && <> <a href={link} target="_blank" rel="noopener noreferrer">{link.replace(/^https?:\/\//, '')}</a></>}</span></li>;
+            })}</ul>
+            {masters.length > 0 && <p>Đủ bằng chứng cho: {masters.map(m => m.title.toLowerCase()).join('; ')}.</p>}
+            <p className="cert-date">{date(at)}</p>
+          </Plate>
+          <div className="ex-actions no-print"><button className="btn btn-main" type="button" onClick={() => print()}>In hoặc lưu PDF</button>{!name && <Link className="btn" to="/hoc-cua-toi">Điền tên</Link>}{next && <Link className="btn" to={next.to}>Học tiếp chương còn lại</Link>}</div>
+          <p className="muted no-print">Đây là giấy tự xác nhận, không phải văn bằng. Bài tập có máy chấm, còn dự án do bạn tự chấm theo rubric. Với nhà tuyển dụng, đường dẫn tới dự án thuyết phục hơn tờ giấy này.</p>
+        </>
+      ) : (
+        <Empty title="Chưa có chương nào hoàn thành" action={next && <Link className="btn btn-next" to={next.to}>{next.label}</Link>}>
+          <p>Một chương hoàn thành khi mọi bài đều đạt, dự án đạt rubric và bài thi từ 80%. Gần nhất: {(() => { const t = [...C].sort((a, b) => trackStatus(b).pct - trackStatus(a).pct)[0]; const s = trackStatus(t); return `chương ${t.no}, ${s.done}/${s.total} chặng.`; })()}</p>
+        </Empty>
+      )}
+      {readAll && (
+        <section className="old-cert"><h2>Xác nhận đã đọc hết khóa học, phiên bản trước</h2>
+          <p>{name || 'Bạn'} đã đọc đủ {OLD.length} bài của phiên bản cũ, hoàn tất ngày {date(Math.max(...OLD.map(id => old[id])))}. Ghi nhận này được giữ nguyên. Phiên bản hiện tại có {flat.length} bài và yêu cầu làm được bài tập, nên cần học tiếp để có xác nhận năng lực.</p></section>
+      )}
     </main>
   );
 }

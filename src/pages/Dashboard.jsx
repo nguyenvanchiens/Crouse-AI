@@ -1,193 +1,153 @@
-import { useEffect, useState } from 'react';
+// Học của tôi: việc tiếp theo, chỗ còn yếu, tiến độ từng chương, 5 năng lực, sao lưu.
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { C, flat, LESSONS, lessonInfo, lessonUrl, lessonNum, trackMinutes, fmtMin, ytThumb, COURSE_TITLE } from '../lib/course.js';
-import { progress, learner, notes, plan, useStore } from '../lib/store.js';
-import { planStatus, goalById } from '../lib/plan.js';
-import { useUI } from '../lib/ui.jsx';
-import { Cover, Html, Ring } from '../components/Visuals.jsx';
-import { IPlay } from '../components/Icons.jsx';
+import { C, flat, lessonInfo, lessonNum, lessonUrl } from '../lib/course.js';
+import { backup, exercises, get, learner, notes, plan, reading, useStore } from '../lib/store.js';
+import { courseStatus, dueCount, hasStarted, masterStatus, nextAction, proofDone, proofInfo, trackStatus } from '../lib/status.js';
+import { weakSpots } from '../lib/review.js';
+import { goalById, planStatus } from '../lib/plan.js';
+import { useTitle, useUI } from '../lib/ui.jsx';
+import { Bullet, Strip } from '../components/Route.jsx';
+import { Meter } from '../components/Visuals.jsx';
+import { ReadAgain } from '../components/Question.jsx';
+import { Empty } from '../components/States.jsx';
+import { ICheck } from '../components/Icons.jsx';
 
-// Tóm tắt kế hoạch học (tạo ở trang Cách học)
+function Next({ scope }) {
+  const due = dueCount();
+  const a = nextAction(scope);
+  const title = a && (a.kind === 'lesson' ? `${lessonNum(a.info)} ${a.info.title}` : a.kind === 'project' ? `Dự án chương ${a.track.no}` : `Thi hết chương ${a.track.no}`);
+  return (
+    <section className="next" aria-labelledby="next-h">
+      <h2 id="next-h">Việc tiếp theo</h2>
+      {due > 0 && (
+        <div className="next-row"><div><strong>Ôn {due} câu đến hạn</strong><p className="muted">Ôn trước khi học bài mới giúp nhớ lâu hơn hẳn. Khoảng {Math.max(2, Math.round(Math.min(due, 12) * 0.6))} phút.</p></div><Link className="btn btn-next" to="/on-tap">Ôn ngay</Link></div>
+      )}
+      {a ? (
+        <div className="next-row"><div><strong>{title}</strong><p className="muted">{a.label}{a.kind === 'lesson' ? `. ${a.info.can}` : '.'}</p></div><Link className={`btn ${due > 0 ? 'btn-main' : 'btn-next'}`} to={a.to}>{a.kind === 'lesson' ? 'Học tiếp' : a.kind === 'project' ? 'Mở dự án' : 'Vào thi'}</Link></div>
+      ) : (
+        <div className="next-row"><div><strong>Bạn đã đạt mọi chặng</strong><p className="muted">Giữ kiến thức bằng lịch ôn, và làm tiếp một sản phẩm của riêng mình.</p></div><Link className="btn btn-next" to="/chung-nhan">Xem xác nhận</Link></div>
+      )}
+    </section>
+  );
+}
+
+function Weak() {
+  const spots = weakSpots(5);
+  const peeked = Object.entries(get('ex', {})).filter(([id, e]) => e.shown && !e.passedAt && lessonInfo(id.replace(/-[ex]\d+$/, ''))).map(([id]) => lessonInfo(id.replace(/-[ex]\d+$/, ''))).slice(0, 3);
+  const legacy = flat.filter(l => reading.legacy()[l.id] && !get('ex', {})[`${l.id}-e1`]).length;
+  if (!spots.length && !peeked.length && !legacy) return null;
+  return (
+    <section><h2>Còn yếu</h2>
+      <ul className="weak">
+        {spots.map((w, i) => <li key={i}><ReadAgain lesson={w.lesson} see={w.see} /><span className="muted">sai {w.wrong} lần</span></li>)}
+        {peeked.map(l => <li key={l.id}><Link to={lessonUrl(l.id, 'lam')}>Làm lại bài tập {lessonNum(l)}: {l.title}</Link><span className="muted">đã xem lời giải, chưa tự làm được</span></li>)}
+      </ul>
+      {legacy > 0 && <p className="muted">Bạn có {legacy} bài đánh dấu đã đọc từ phiên bản trước. Dấu đó vẫn được giữ, nhưng giờ cần làm bài tập và bài kiểm tra để tính là đạt.</p>}
+    </section>
+  );
+}
+
+function Skills() {
+  const list = masterStatus();
+  return (
+    <section id="nang-luc"><h2>5 việc của người làm chủ AI</h2>
+      <p className="muted">Mỗi việc cần đủ bằng chứng: bài tập được chấm, dự án có rubric và bài thi.</p>
+      <ol className="skills">
+        {list.map(m => (
+          <li key={m.id}>
+            <details>
+              <summary><span><strong>{m.title}</strong><span className="muted">{m.done}/{m.total} bằng chứng</span></span><Meter pct={Math.round(m.done / m.total * 100)} label={m.title} /></summary>
+              <p>{m.test}</p>
+              <ul className="proofs">{m.proof.map(p => {
+                const i = proofInfo(p), ok = proofDone(p);
+                const text = i.kind === 'ex' ? `Bài tập ${lessonNum(i.lesson)}: ${i.lesson.title}` : i.kind === 'project' ? `Dự án chương ${i.track.no}` : `Thi chương ${i.track.no}`;
+                return <li key={p} className={ok ? 'ok' : undefined}>{ok && <ICheck />}<Link to={i.to}>{text}</Link><span className="visually-hidden">{ok ? ', đã đạt' : ', chưa đạt'}</span></li>;
+              })}</ul>
+            </details>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 function PlanCard() {
   const p = plan.get();
-  if (!p) {
-    return (
-      <div className="side-card plan-mini">
-        <h2>Kế hoạch học</h2>
-        <p>Chọn mục tiêu và nhịp học để có lịch theo tuần, mốc dự án và nhắc tiến độ.</p>
-        <Link className="btn btn-dark btn-block" to="/cach-hoc" style={{ marginTop: 12 }}>Tạo kế hoạch học</Link>
-      </div>
-    );
-  }
+  if (!p) return <section><h2>Kế hoạch</h2><p>Chọn mục tiêu và số giờ mỗi tuần để có lịch học cụ thể.</p><Link className="btn" to="/cach-hoc">Lập kế hoạch</Link></section>;
   const s = planStatus(p);
   return (
-    <div className={`side-card plan-mini s-${s.state}`}>
-      <h2>Kế hoạch: {goalById(p.goal).name}</h2>
-      <div className="row">
-        <Ring pct={Math.round(s.done / s.total * 100)} size={44} stroke={5} />
-        <div><strong>Tuần {s.current}/{s.weeks.length}</strong><br /><span style={{ color: 'var(--ink-3)', fontSize: '.88rem' }}>{s.done}/{s.total} bài trong kế hoạch</span></div>
-      </div>
-      <p>{s.text}</p>
-      <Link className="btn btn-ghost btn-block" to="/cach-hoc#ke-hoach" style={{ marginTop: 12 }}>Xem kế hoạch theo tuần</Link>
-    </div>
+    <section><h2>Kế hoạch</h2>
+      <p><strong>{s.goal.name}</strong>, {s.pace.name.toLowerCase()}. Tuần {s.current}/{s.weeks.length}.</p>
+      <Meter pct={Math.round(s.done / s.total * 100)} label="Tiến độ kế hoạch" />
+      <p className={`plan-text ${s.state}`}>{s.text}</p>
+      <Link to="/cach-hoc#ke-hoach">Xem lịch từng tuần</Link>
+    </section>
+  );
+}
+
+function Data() {
+  const { toast } = useUI();
+  const file = useRef(null);
+  const [name, setName] = useState(() => learner.name());
+  const [err, setErr] = useState('');
+  function save() {
+    const blob = new Blob([JSON.stringify(backup.make(), null, 1)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `tuyen-ai-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  async function load(e) {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    try { backup.restore(JSON.parse(await f.text())); setErr(''); setName(learner.name()); toast('Đã gộp tiến độ từ file sao lưu.'); }
+    catch (x) { setErr(x instanceof SyntaxError ? 'File này không đọc được. Hãy chọn đúng file .json tải về từ Tuyến AI.' : x.message); }
+  }
+  return (
+    <section><h2>Dữ liệu của bạn</h2>
+      <p className="muted">Tiến độ chỉ nằm trên trình duyệt này. Tải bản sao lưu trước khi đổi máy hoặc xóa lịch sử duyệt web.</p>
+      <div className="ex-actions"><button className="btn" type="button" onClick={save}>Tải bản sao lưu</button><button className="btn" type="button" onClick={() => file.current.click()}>Nhập từ file</button><input ref={file} type="file" accept="application/json,.json" hidden onChange={load} /></div>
+      {err && <p className="field-error" role="alert">{err}</p>}
+      <form className="name-form" onSubmit={e => { e.preventDefault(); learner.setName(name); toast('Đã lưu tên.'); }}><label htmlFor="ten">Tên trên giấy xác nhận</label><span><input id="ten" value={name} maxLength={60} autoComplete="name" onChange={e => setName(e.target.value)} /><button className="btn" type="submit">Lưu</button></span></form>
+      <details className="danger"><summary>Xóa toàn bộ tiến độ</summary><p>Xóa bài đã đạt, bài tập, lịch ôn, ghi chú và dự án trên trình duyệt này. Không lấy lại được nếu chưa có bản sao lưu.</p><button className="btn btn-danger" type="button" onClick={() => { if (confirm('Xóa toàn bộ tiến độ, ghi chú và dự án trên trình duyệt này?')) { backup.wipe(); setName(''); toast('Đã xóa toàn bộ tiến độ.'); } }}>Xóa tất cả</button></details>
+    </section>
   );
 }
 
 export default function Dashboard() {
   useStore();
-  const { toast } = useUI();
-  const me = learner.get();
-  const [name, setName] = useState((me && me.name) || '');
-  useEffect(() => { document.title = 'Học của tôi | Tuyến AI'; }, []);
-
-  const total = progress.total();
-  const pct = progress.pct();
-  const quiz = progress.quiz();
-  const qVals = Object.values(quiz);
-  const qPct = qVals.length ? Math.round(qVals.reduce((s, q) => s + q.score, 0) / qVals.reduce((s, q) => s + q.total, 0) * 100) : null;
-  const minsDone = flat.filter(l => progress.isDone(l.id)).reduce((s, l) => s + (LESSONS[l.id] ? LESSONS[l.id].duration : 0), 0);
-
-  const last = progress.last() && lessonInfo(progress.last());
-  const nxt = last && !progress.isDone(last.id) ? last : progress.next();
-  const doneAll = !progress.next();
-  const ns = notes.all();
-  const noteLessons = flat.filter(l => ns[l.id]);
-  const quizLessons = flat.filter(l => quiz[l.id]);
-
-  function saveName(e) {
-    e.preventDefault();
-    learner.setName(name);
-    toast('Đã lưu tên');
+  useTitle('Học của tôi');
+  const p = plan.get();
+  const scope = p ? goalById(p.goal).chapters : undefined;
+  const cs = courseStatus(scope);
+  const mine = Object.entries(notes.all()).filter(([id]) => lessonInfo(id));
+  if (!hasStarted()) {
+    return (
+      <main id="main" className="wrap page narrow">
+        <header className="page-head"><h1>Học của tôi</h1></header>
+        <Empty title="Bạn chưa bắt đầu" action={<div className="ex-actions"><Link className="btn btn-next" to={lessonUrl(flat[0].id)}>Vào bài đầu tiên</Link><Link className="btn" to="/lo-trinh">Xem lộ trình</Link></div>}><p>Trang này sẽ cho bạn biết việc cần làm tiếp, phần nào còn yếu và câu nào đến hạn ôn. Đã học ở máy khác thì nhập file sao lưu ở dưới.</p></Empty>
+        <Data />
+      </main>
+    );
   }
-  function reset() {
-    if (!confirm('Xoá toàn bộ tiến độ, điểm kiểm tra và ghi chú trên trình duyệt này?')) return;
-    progress.reset();
-    toast('Đã xoá tiến độ học');
-  }
-
   return (
-    <main id="main">
-      <section className="band dash-hero">
-        <div className="wrap in">
-          <div>
-            <h1>{me && me.name ? `Chào ${me.name}` : 'Khóa học của tôi'}</h1>
-            <p>{COURSE_TITLE}{me && me.since ? `, ghi danh ngày ${new Date(me.since).toLocaleDateString('vi-VN')}` : ''}</p>
-          </div>
-          <div className="dash-stats">
-            <div><strong>{pct}%</strong><span>hoàn thành</span></div>
-            <div><strong>{total}/{flat.length}</strong><span>bài đã học</span></div>
-            <div><strong>{fmtMin(minsDone)}</strong><span>đã học</span></div>
-            <div><strong>{qPct === null ? '–' : `${qPct}%`}</strong><span>điểm kiểm tra</span></div>
-          </div>
-        </div>
-      </section>
-
-      <div className="wrap dash-grid">
+    <main id="main" className="wrap page">
+      <header className="page-head"><h1>{learner.name() ? `Chào ${learner.name()}` : 'Học của tôi'}</h1><p>Đã đạt {cs.lessons}/{cs.lessonsTotal} bài{p ? ' trong mục tiêu của bạn' : ''}, làm được {exercises.countPassed()} bài tập.</p></header>
+      <div className="dash">
         <div>
-          <section aria-label="Học tiếp">
-            {!nxt ? (
-              <div className="continue-card" style={{ '--c': 'var(--line-5)' }}>
-                <div className="thumb"><Cover track={C[C.length - 1]} label="Hoàn thành khóa học" /></div>
-                <div className="body">
-                  <span className="k">Chúc mừng</span><h2>Bạn đã đi hết 27 ga</h2><p>Chứng nhận hoàn thành của bạn đã sẵn sàng.</p>
-                  <div><Link className="btn btn-brand" to="/chung-nhan">Xem chứng nhận</Link></div>
-                </div>
-              </div>
-            ) : (
-              <Link className="continue-card" to={lessonUrl(nxt.id)} style={{ '--c': nxt.track.color }}>
-                <div className="thumb">
-                  {LESSONS[nxt.id] && LESSONS[nxt.id].video ? <img src={ytThumb(LESSONS[nxt.id].video.id)} alt="" /> : <Cover track={nxt.track} active={nxt.index} />}
-                  <span className="play"><IPlay /></span>
-                </div>
-                <div className="body">
-                  <span className="k">{total ? 'Học tiếp' : 'Bắt đầu'}: Chương {nxt.track.no}, bài {nxt.index + 1}</span>
-                  <h2>{lessonNum(nxt)} {nxt.title}</h2>
-                  {LESSONS[nxt.id] && <>
-                    <Html as="p" html={LESSONS[nxt.id].summary} />
-                    <p style={{ color: 'var(--ink-3)', fontSize: '.88rem' }}>{LESSONS[nxt.id].duration} phút đọc{LESSONS[nxt.id].video ? ', có video' : ''}</p>
-                  </>}
-                </div>
-              </Link>
-            )}
-          </section>
-
-          <section className="dash-sec" aria-labelledby="chap-h">
-            <h2 id="chap-h">Tiến độ theo chương</h2>
-            <div className="chapter-rows">
-              {C.map(t => {
-                const ids = t.lessons.map(l => l.id);
-                const d = progress.count(ids);
-                const first = t.lessons.find(l => !progress.isDone(l.id)) || t.lessons[0];
-                return (
-                  <div className="chapter-row" key={t.id} style={{ '--c': t.color }}>
-                    <div className="thumb"><Cover track={t} /></div>
-                    <div>
-                      <span className="k">Chương {t.no}: {t.name}</span>
-                      <h3>{t.title}</h3>
-                      <div className="bar" role="img" aria-label={`Đã học ${d}/${ids.length} bài`}><i style={{ width: `${d / ids.length * 100}%` }} /></div>
-                      <div className="meta">{d}/{ids.length} bài, {fmtMin(trackMinutes(t))}</div>
-                    </div>
-                    <Link className="btn btn-ghost btn-sm" to={lessonUrl(first.id)}>{d === 0 ? 'Bắt đầu' : d === ids.length ? 'Ôn lại' : 'Tiếp tục'}</Link>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          <section className="dash-sec" aria-labelledby="notes-h">
-            <h2 id="notes-h">Ghi chú của bạn</h2>
-            {noteLessons.length ? (
-              <div className="chapter-rows">
-                {noteLessons.map(l => (
-                  <Link key={l.id} className="side-card" to={lessonUrl(l.id, 'ghi-chu')} style={{ textDecoration: 'none', margin: 0 }}>
-                    <span style={{ color: l.track.color, fontWeight: 700, fontSize: '.85rem' }}>Bài {lessonNum(l)}</span>
-                    <h3 style={{ fontSize: '1rem', margin: '2px 0 6px' }}>{l.title}</h3>
-                    <p style={{ whiteSpace: 'pre-wrap', color: 'var(--ink-2)', fontSize: '.93rem' }}>{ns[l.id].slice(0, 280)}{ns[l.id].length > 280 ? '...' : ''}</p>
-                  </Link>
-                ))}
-              </div>
-            ) : <p className="empty">Bạn chưa có ghi chú nào. Mở tab Ghi chú trong bất kỳ bài học nào để ghi lại điều bạn rút ra.</p>}
-          </section>
+          <Next scope={scope} />
+          <Weak />
+          <section><h2>Tiến độ từng chương</h2><ul className="dash-tracks">{C.map(t => { const s = trackStatus(t); return (
+            <li key={t.id}><Bullet track={t} /><div><Link to={`/lo-trinh#${t.id}`}><strong>{t.title}</strong></Link><Strip track={t} /><p className="muted">{s.passed}/{s.lessons} bài đạt. Dự án {s.project ? 'đạt' : 'chưa'}. Thi {s.exam ? 'đạt' : 'chưa'}.</p></div></li>); })}</ul></section>
+          <Skills />
         </div>
-
-        <aside>
+        <div>
           <PlanCard />
-          <div className="side-card">
-            <h2>Chứng nhận hoàn thành</h2>
-            <div className={`cert-mini${doneAll ? '' : ' locked'}`}>
-              <small>Chứng nhận hoàn thành khóa học</small>
-              <strong>{(me && me.name) || 'Tên của bạn'}</strong>
-              <small>{COURSE_TITLE}</small>
-              <div className="lines">{C.map(t => <i key={t.id} style={{ background: t.color }} />)}</div>
-              {!doneAll && <div className="lock"><span>Còn {flat.length - total} bài để mở khoá</span></div>}
-            </div>
-            {doneAll
-              ? <Link className="btn btn-brand btn-block" to="/chung-nhan">Xem và in chứng nhận</Link>
-              : <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><Ring pct={pct} size={44} stroke={5} /><p>Hoàn thành cả {flat.length} bài để nhận chứng nhận có tên bạn.</p></div>}
-          </div>
-
-          <div className="side-card">
-            <h2>Điểm kiểm tra</h2>
-            {quizLessons.length ? (
-              <ul className="score-list">
-                {quizLessons.map(l => {
-                  const q = quiz[l.id];
-                  return <li key={l.id}><Link to={lessonUrl(l.id, 'kiem-tra')}>{lessonNum(l)} {l.title}</Link><b style={{ color: q.score === q.total ? 'var(--tip)' : 'var(--ink)' }}>{q.score}/{q.total}</b></li>;
-                })}
-              </ul>
-            ) : <p>Chưa có bài kiểm tra nào. Mỗi bài có 3 câu hỏi ở tab Kiểm tra.</p>}
-          </div>
-
-          <div className="side-card">
-            <h2>Tên trên chứng nhận</h2>
-            <form className="name-form" onSubmit={saveName}>
-              <label className="visually-hidden" htmlFor="name-in">Tên của bạn</label>
-              <input id="name-in" value={name} onChange={e => setName(e.target.value)} maxLength={60} placeholder="Nhập tên của bạn" autoComplete="name" />
-              <button className="btn btn-dark btn-sm" type="submit">Lưu</button>
-            </form>
-            <p style={{ marginTop: 14 }}><button className="link-btn" type="button" onClick={reset}>Xoá toàn bộ tiến độ trên trình duyệt này</button></p>
-          </div>
-        </aside>
+          {mine.length > 0 && <section><h2>Ghi chú của bạn</h2><ul className="note-list">{mine.map(([id, t]) => <li key={id}><Link to={lessonUrl(id)}>{lessonNum(lessonInfo(id))} {lessonInfo(id).title}</Link><p>{t.length > 180 ? `${t.slice(0, 180)}…` : t}</p></li>)}</ul></section>}
+          <Data />
+        </div>
       </div>
     </main>
   );

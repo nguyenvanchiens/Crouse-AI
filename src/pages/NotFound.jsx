@@ -1,15 +1,14 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useTitle } from '../lib/ui.jsx';
+import { Empty } from '../components/States.jsx';
 
 export default function NotFound() {
-  useEffect(() => { document.title = 'Không tìm thấy trang | Tuyến AI'; }, []);
+  useTitle('Không tìm thấy trang');
   return (
-    <main id="main" className="wrap cert-page">
-      <div className="cert-locked">
-        <h1>Không tìm thấy trang này</h1>
-        <p>Đường dẫn có thể đã bị gõ sai hoặc bài học đã được đổi tên. Hãy chọn bài trong nội dung khóa học.</p>
-        <Link className="btn btn-brand" to="/#noi-dung">Mở nội dung khóa học</Link>
-      </div>
+    <main id="main" className="wrap page narrow">
+      <Empty title="Không có trang này" action={<div className="ex-actions"><Link className="btn btn-main" to="/lo-trinh">Mở lộ trình</Link><Link className="btn" to="/">Về trang chủ</Link></div>}>
+        <p>Đường dẫn có thể bị gõ sai, hoặc trang đã đổi địa chỉ. Mọi bài học đều nằm trong lộ trình.</p>
+      </Empty>
     </main>
   );
 }

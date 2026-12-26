@@ -9,7 +9,7 @@ const lessons = {
     goals: [
       'Giải thích được vì sao "trí tuệ nhân tạo" là một khái niệm khó định nghĩa',
       'Nhận ra hai đặc điểm cốt lõi của hệ thống AI: tính tự chủ và tính thích nghi',
-      'Phân biệt được đâu là AI, đâu chỉ là phần mềm thông thường',
+      'Phân biệt được đâu là AI, đâu chỉ là phần mềm thông thường, bằng ba câu hỏi',
       'Biết sơ lược các cuộc tranh luận triết học: phép thử Turing và căn phòng tiếng Trung'
     ],
     blocks: [
@@ -43,6 +43,15 @@ const lessons = {
       ] },
       { type: 'example', title: 'So sánh: Shopee sắp xếp theo giá và Shopee gợi ý "Có thể bạn cũng thích"', text: 'Khi bạn bấm "Sắp xếp theo giá thấp đến cao", Shopee chỉ chạy một thuật toán sắp xếp. Ai bấm cũng nhận kết quả như nhau. Còn mục "Gợi ý hôm nay" thì khác: hệ thống học từ lịch sử xem, tìm kiếm, mua hàng của hàng triệu người để đoán món bạn có thể quan tâm, và gợi ý thay đổi theo hành vi của bạn. Cái thứ hai mang tính thích nghi, nên được coi là một ứng dụng AI.' },
       { type: 'callout', tone: 'warn', title: 'Lầm tưởng: "Có chữ AI trên hộp là thông minh"', text: 'Nhiều sản phẩm gắn nhãn "AI" chỉ để quảng cáo (gọi là <em>AI washing</em>). Nồi cơm "AI", máy giặt "AI" có thể chỉ là cảm biến cộng vài luật điều khiển. Điều đó không xấu, nhưng đừng mặc định mọi thứ mang nhãn AI đều biết học hay biết suy nghĩ.' },
+      { type: 'h', text: 'Ba câu hỏi để tự phân loại' },
+      { type: 'p', text: 'Gặp một sản phẩm gắn chữ AI, bạn không cần mở máy ra xem bên trong. Hỏi người bán, hoặc tự hỏi, ba câu:' },
+      { type: 'list', ordered: true, items: [
+        '<strong>Quy tắc từ đâu ra?</strong> Người viết sẵn từng dòng "nếu... thì...", hay rút ra từ rất nhiều ví dụ?',
+        '<strong>Nó đoán sai bao nhiêu phần trăm?</strong> Phần mềm chạy theo luật chỉ sai khi luật sai. Hệ thống học từ dữ liệu luôn có một tỷ lệ sai, và người bán nghiêm túc nói được con số đó cùng cách đo.',
+        '<strong>Thêm dữ liệu thì có tốt lên không?</strong> Nếu câu trả lời là "phải đợi hãng viết thêm chức năng" thì đó là luật.'
+      ] },
+      { type: 'example', title: 'Thử với hai chiếc camera', text: 'Camera A quay khi cảm biến thấy có chuyển động: mèo chạy qua hay lá cây rung nó cũng quay. Đó là luật. Camera B chỉ báo khi thấy <em>người</em>, và đôi khi nhầm cái áo treo với người. Nó đã học từ rất nhiều ảnh chụp người, nên nó là AI, và cú nhầm kia chính là dấu vết của việc học.' },
+      { type: 'callout', tone: 'note', title: 'Học xong từ trước vẫn là học', text: 'Camera B học ở nhà máy, lắp ở nhà bạn thì không học thêm gì nữa. Nó vẫn là AI. Rất nhiều sản phẩm như vậy: học một lần, rồi chỉ dùng. Đừng lấy câu "nó có học thêm từ tôi không" làm tiêu chuẩn duy nhất.' },
       { type: 'p', text: 'Một lưu ý nhỏ về cách dùng từ: Elements of AI khuyên nên coi AI là một <em>lĩnh vực</em> giống như "toán học" hay "sinh học", thay vì gọi mỗi chương trình là "một con AI". Nói "hệ thống này dùng kỹ thuật AI" sẽ chính xác hơn.' },
 
       { type: 'h', text: 'AI nằm ở đâu giữa các ngành khoa học?' },
@@ -50,7 +59,7 @@ const lessons = {
       { type: 'list', items: [
         '<strong>Khoa học máy tính (computer science):</strong> AI là một nhánh của khoa học máy tính.',
         '<strong>Học máy (machine learning):</strong> một nhánh con của AI, giúp máy cải thiện nhờ dữ liệu. Đây chính là nguồn gốc của "tính thích nghi".',
-        '<strong>Học sâu (deep learning):</strong> một nhánh con của học máy, dùng mạng nơ-ron nhiều lớp. Bài 3 sẽ nói kỹ.',
+        '<strong>Học sâu (deep learning):</strong> một nhánh con của học máy, dùng mạng nơ-ron nhiều lớp. Xem kỹ hơn ở [[t1-b3]].',
         '<strong>Khoa học dữ liệu (data science):</strong> dùng thống kê, học máy và kiến thức chuyên ngành để rút ra hiểu biết từ dữ liệu. Giao thoa nhiều với AI nhưng không trùng hoàn toàn.',
         '<strong>Người máy học (robotics):</strong> chế tạo máy hoạt động trong thế giới thật. Robot thường cần AI để nhìn, định hướng và ra quyết định, nhưng không phải robot nào cũng có AI.'
       ] },
@@ -65,27 +74,8 @@ const lessons = {
       'AI không có một định nghĩa duy nhất được mọi người đồng ý; ranh giới của nó luôn dịch chuyển theo thời gian (hiệu ứng AI).',
       'Hai đặc điểm cốt lõi của hệ thống AI: tự chủ (làm việc không cần chỉ dẫn từng bước) và thích nghi (học từ dữ liệu, kinh nghiệm).',
       'Tự động hóa theo luật cứng, máy tính bỏ túi hay thuật toán sắp xếp đơn giản thường không được coi là AI.',
+      'Ba câu để phân loại: quy tắc từ đâu ra, đoán sai bao nhiêu phần trăm, thêm dữ liệu có tốt lên không.',
       'Phép thử Turing đo hành vi bên ngoài; căn phòng tiếng Trung đặt câu hỏi: hành xử thông minh có đồng nghĩa với thật sự hiểu không?'
-    ],
-    quiz: [
-      {
-        q: 'Theo Elements of AI, hai đặc điểm cốt lõi thường thấy ở hệ thống AI là gì?',
-        options: ['Tốc độ tính toán và dung lượng bộ nhớ', 'Có hình dáng robot và biết nói', 'Tính tự chủ và tính thích nghi', 'Kết nối Internet và giao diện đẹp'],
-        answer: 2,
-        explain: 'Tự chủ là làm được việc trong môi trường phức tạp mà không cần chỉ dẫn liên tục; thích nghi là cải thiện nhờ học từ kinh nghiệm. Tốc độ hay hình dáng robot không phải điều kiện của AI.'
-      },
-      {
-        q: 'Ví dụ nào dưới đây ít có khả năng được coi là AI nhất?',
-        options: ['Máy tính bỏ túi thực hiện phép nhân', 'Bộ lọc thư rác học từ các lần bạn bấm "Báo cáo spam"', 'Face ID nhận ra khuôn mặt bạn trong nhiều điều kiện ánh sáng', 'Google Dịch dịch một đoạn văn từ tiếng Anh sang tiếng Việt'],
-        answer: 0,
-        explain: 'Máy tính bỏ túi chỉ làm đúng phép tính đã lập trình sẵn, không tự chủ, không học. Ba ví dụ còn lại đều dựa trên mô hình học từ dữ liệu.'
-      },
-      {
-        q: 'Thí nghiệm "căn phòng tiếng Trung" của John Searle muốn chỉ ra điều gì?',
-        options: ['Máy tính không bao giờ có thể dịch tiếng Trung', 'Hành xử như thể hiểu biết chưa chắc đã là thật sự hiểu', 'Phép thử Turing là cách duy nhất để đo trí tuệ', 'Tiếng Trung là ngôn ngữ khó nhất cho AI'],
-        answer: 1,
-        explain: 'Người trong phòng trả lời trôi chảy chỉ nhờ làm theo quy tắc, dù không hiểu gì. Searle dùng nó để phản bác ý tưởng rằng qua được phép thử hành vi là đủ để coi máy "hiểu".'
-      }
     ],
     resources: [
       { title: 'Elements of AI, Chương 1: What is AI?', url: 'https://course.elementsofai.com/1', note: 'Tiếng Anh, miễn phí, của Đại học Helsinki' },
@@ -94,25 +84,26 @@ const lessons = {
       { title: 'What is artificial intelligence? (IBM Think)', url: 'https://www.ibm.com/think/topics/artificial-intelligence', note: 'Tiếng Anh, miễn phí; tổng quan cập nhật gồm cả AI tạo sinh và tác tử AI' }
     ],
     video: { id: 'a0_lo_GDcFw', title: 'What Is Artificial Intelligence? Crash Course AI #1', channel: 'CrashCourse', lang: 'en', minutes: 12 },
-    updated: '2026-09'
+    updated: '2026-12'
   },
 
   // ================================================================
   // t1-b2: Lịch sử ngắn của AI
   // ================================================================
   't1-b2': {
-    duration: 16,
+    duration: 15,
     summary: 'Hơn 70 năm của AI: từ Turing, Dartmouth, các mùa đông AI, đến học sâu, ChatGPT, mô hình suy luận, tác tử AI và những đạo luật AI đầu tiên.',
     goals: [
       'Nắm được các cột mốc chính của AI từ năm 1950 đến nay',
       'Hiểu vì sao AI từng trải qua những "mùa đông" và bài học rút ra',
       'Giải thích được vì sao AI bùng nổ mạnh từ khoảng năm 2012',
       'Đặt ChatGPT, mô hình suy luận và tác tử AI vào đúng bối cảnh lịch sử',
-      'Biết các mốc chính của Đạo luật AI châu Âu và Luật Trí tuệ nhân tạo của Việt Nam'
+      'Biết các mốc chính của Đạo luật AI châu Âu và Luật Trí tuệ nhân tạo của Việt Nam',
+      'Dùng bốn câu hỏi rút ra từ lịch sử để đánh giá một lời hứa về AI hôm nay'
     ],
     blocks: [
       { type: 'h', text: 'Khởi đầu: câu hỏi của Turing và mùa hè ở Dartmouth' },
-      { type: 'p', text: 'Năm <strong>1950</strong>, Alan Turing công bố bài báo "Computing Machinery and Intelligence", mở đầu bằng câu hỏi: "Máy có thể suy nghĩ không?" Ông đề xuất trò chơi bắt chước (phép thử Turing) mà ta đã gặp ở bài trước. Đây được coi là một trong những viên gạch đầu tiên của lĩnh vực AI, dù khi đó máy tính còn to bằng cả căn phòng.' },
+      { type: 'p', text: 'Năm <strong>1950</strong>, Alan Turing công bố bài báo "Computing Machinery and Intelligence", mở đầu bằng câu hỏi: "Máy có thể suy nghĩ không?" Ông đề xuất trò chơi bắt chước (phép thử Turing) mà ta đã gặp ở [[t1-b1]]. Đây được coi là một trong những viên gạch đầu tiên của lĩnh vực AI, dù khi đó máy tính còn to bằng cả căn phòng.' },
       { type: 'p', text: 'Mùa hè năm <strong>1956</strong>, một nhóm nhà khoa học gồm John McCarthy, Marvin Minsky, Claude Shannon và Nathaniel Rochester tổ chức một hội thảo tại Đại học <strong>Dartmouth</strong> (Mỹ). Thuật ngữ <em>"artificial intelligence"</em> được McCarthy dùng trong bản đề xuất cho hội thảo này. Họ tin rằng mọi khía cạnh của học tập và trí tuệ, về nguyên tắc, có thể được mô tả chính xác đến mức một cỗ máy có thể mô phỏng. Hội nghị Dartmouth thường được coi là thời điểm "khai sinh" chính thức của ngành AI.' },
       { type: 'p', text: 'Những năm sau đó là thời kỳ lạc quan. Máy tính giải được bài toán đại số, chứng minh định lý hình học, chơi cờ đam. Năm 1958, Frank Rosenblatt giới thiệu <strong>perceptron</strong>, một mô hình nơ-ron nhân tạo đơn giản, tổ tiên xa của học sâu ngày nay. Nhiều nhà nghiên cứu dự đoán máy sẽ sớm thông minh như người chỉ trong vài chục năm.' },
 
@@ -154,11 +145,21 @@ const lessons = {
       { type: 'p', text: 'AI cũng được ghi nhận ở cấp độ khoa học cao nhất: năm 2024, giải Nobel Vật lý trao cho John Hopfield và Geoffrey Hinton vì các nghiên cứu nền tảng về mạng nơ-ron; giải Nobel Hóa học có phần trao cho Demis Hassabis và John Jumper nhờ AlphaFold, hệ thống dự đoán cấu trúc protein.' },
       { type: 'p', text: 'Song song với công nghệ, <strong>luật chơi</strong> cũng hình thành. Hai văn bản bạn nên biết:' },
       { type: 'table', head: ['Mốc', 'Đạo luật AI của EU (EU AI Act)', 'Luật Trí tuệ nhân tạo của Việt Nam'], rows: [
-        ['Thông qua / có hiệu lực', 'Có hiệu lực từ 1/8/2024, áp dụng theo từng giai đoạn', 'Quốc hội thông qua ngày 10/12/2025 (429/434 đại biểu tán thành), có hiệu lực từ 1/3/2026'],
+        ['Thông qua / có hiệu lực', 'Có hiệu lực từ 1/8/2024, áp dụng theo từng giai đoạn', 'Luật số 134/2025/QH15, Quốc hội thông qua ngày 10/12/2025, có hiệu lực từ 1/3/2026. Nghị định 142/2026/NĐ-CP hướng dẫn thi hành, có hiệu lực từ 1/5/2026'],
         ['Các giai đoạn chính', '2/2/2025: cấm một số ứng dụng AI nguy hiểm, yêu cầu hiểu biết về AI; 2/8/2025: nghĩa vụ với mô hình AI đa dụng (như GPT, Gemini, Claude); 2/8/2026: phần lớn quy định còn lại, gồm nghĩa vụ minh bạch', 'Hệ thống đã triển khai trước ngày luật có hiệu lực có thời gian chuyển tiếp: 18 tháng với y tế, giáo dục, tài chính; 12 tháng với lĩnh vực khác'],
         ['Cách tiếp cận', 'Quản lý theo mức rủi ro. Gói sửa đổi "Digital Omnibus" (hiệu lực 27/7/2026) lùi yêu cầu với hệ thống rủi ro cao sang 2/12/2027 và 2/8/2028', 'Quản lý theo 3 mức rủi ro (cao, trung bình, thấp) cùng danh sách hành vi bị cấm, như dùng deepfake để lừa đảo; doanh nghiệp tự đánh giá thay vì xin phép trước']
       ] },
-      { type: 'callout', tone: 'warn', title: 'Song song với cơ hội là những câu hỏi lớn', text: 'Tin giả, deepfake, bản quyền dữ liệu huấn luyện, tác động đến việc làm, tiêu thụ năng lượng và an toàn AI đang là chủ đề nóng. Các đạo luật trên là những nỗ lực đầu tiên, và chắc chắn sẽ còn được điều chỉnh khi công nghệ thay đổi. Chúng ta sẽ quay lại các vấn đề này ở những tầng sau.' }
+      { type: 'callout', tone: 'warn', title: 'Song song với cơ hội là những câu hỏi lớn', text: 'Tin giả, deepfake, bản quyền dữ liệu huấn luyện, tác động đến việc làm, tiêu thụ năng lượng và an toàn AI đang là chủ đề nóng. Các đạo luật trên là những nỗ lực đầu tiên, và chắc chắn sẽ còn được điều chỉnh khi công nghệ thay đổi. Phần liên quan trực tiếp đến việc bạn dùng AI hằng ngày nằm ở [[t2-b6]].' },
+
+      { type: 'h', text: 'Dùng lịch sử để soi một lời hứa hôm nay' },
+      { type: 'p', text: 'Biết năm nào có sự kiện gì chỉ có ích khi bạn dùng được nó. Hai mùa đông AI để lại bốn câu hỏi, dùng ngay được khi ai đó chào bán hay hứa hẹn một hệ thống AI với bạn:' },
+      { type: 'table', head: ['Câu hỏi', 'Bài học phía sau', 'Dấu hiệu xấu'], rows: [
+        ['Đã chạy ngoài phòng thí nghiệm chưa, ở đâu, bao lâu?', 'Thập niên 1960: máy giải được bài toán mẫu, nhưng gặp đời thật thì hỏng', 'Chỉ có bản trình diễn trên ví dụ do bên bán chọn'],
+        ['Gặp trường hợp lạ thì nó làm gì?', 'Hệ chuyên gia "giòn": ra ngoài luật là bó tay', '"Phủ hết mọi trường hợp rồi, anh khỏi lo"'],
+        ['Khi quy định hoặc sản phẩm đổi, ai sửa, mất bao lâu, bao nhiêu tiền?', 'Hệ chuyên gia sụp vì chi phí bảo trì hàng nghìn luật', 'Người duy nhất hiểu hệ thống đã nghỉ việc'],
+        ['Lợi ích đo bằng con số nào, sau bao lâu thì biết?', 'Cả hai mùa đông: hứa chung chung, không ai đo, đến lúc thất vọng thì rút hết tiền', '"Tăng hiệu quả vượt trội", không kèm số']
+      ] },
+      { type: 'example', title: 'Cùng một sản phẩm, hai lời chào', text: 'Lời chào A: "AI của chúng tôi sẽ lo toàn bộ khâu chăm sóc khách hàng." Lời chào B: "Đã chạy 6 tháng ở 4 cửa hàng, tự trả lời đúng khoảng một nửa số câu hỏi, còn lại chuyển cho nhân viên. Chạy thử trên 200 tin nhắn cũ của chị trước rồi hãy quyết định." Lời chào B nghe kém hấp dẫn hơn, và đáng tin hơn nhiều, vì nó trả lời trước cả bốn câu hỏi.' }
     ],
     keyPoints: [
       'Turing (1950) đặt câu hỏi "máy có thể suy nghĩ không?"; hội nghị Dartmouth (1956) khai sinh ngành AI.',
@@ -167,26 +168,6 @@ const lessons = {
       'AI bùng nổ nhờ ba yếu tố gặp nhau: dữ liệu lớn, sức mạnh tính toán (GPU) và thuật toán tốt hơn.',
       'Từ 2023: GPT-4 và cuộc đua mô hình lớn, mô hình suy luận (o1 năm 2024, DeepSeek-R1 năm 2025), tác tử AI; EU AI Act áp dụng dần từ 2025, Luật Trí tuệ nhân tạo của Việt Nam có hiệu lực từ 1/3/2026.'
     ],
-    quiz: [
-      {
-        q: 'Sự kiện nào thường được coi là thời điểm "khai sinh" chính thức của ngành AI?',
-        options: ['Deep Blue thắng Kasparov năm 1997', 'ChatGPT ra mắt năm 2022', 'Bài báo Transformer năm 2017', 'Hội thảo tại Đại học Dartmouth năm 1956'],
-        answer: 3,
-        explain: 'Hội thảo Dartmouth mùa hè 1956 quy tụ những người sáng lập ngành, và thuật ngữ "artificial intelligence" được dùng trong bản đề xuất cho hội thảo này.'
-      },
-      {
-        q: 'Nguyên nhân chung của các "mùa đông AI" là gì?',
-        options: ['Kỳ vọng và lời hứa vượt xa khả năng thực tế của công nghệ lúc đó', 'Chính phủ cấm nghiên cứu AI', 'Máy tính bị virus tấn công hàng loạt', 'Các nhà khoa học mất hứng thú với máy tính'],
-        answer: 0,
-        explain: 'Cả hai lần, kết quả không theo kịp những dự đoán lạc quan, khiến nhà tài trợ thất vọng và cắt giảm đầu tư.'
-      },
-      {
-        q: 'Vì sao năm 2012 (AlexNet thắng cuộc thi ImageNet) là một bước ngoặt?',
-        options: ['Đó là lần đầu tiên máy tính chơi cờ vua', 'Nó cho thấy mạng nơ-ron sâu vượt trội rõ rệt so với các phương pháp cũ, mở ra làn sóng học sâu', 'Đó là lúc ChatGPT được phát hành', 'Đó là năm thuật ngữ AI ra đời'],
-        answer: 1,
-        explain: 'AlexNet thắng với cách biệt lớn trong bài toán nhận dạng ảnh, thuyết phục giới nghiên cứu và doanh nghiệp đầu tư mạnh vào học sâu.'
-      }
-    ],
     resources: [
       { title: 'Stanford HAI: The 2026 AI Index Report', url: 'https://hai.stanford.edu/ai-index/2026-ai-index-report', note: 'Tiếng Anh, miễn phí; bức tranh toàn cảnh AI năm 2025 bằng số liệu' },
       { title: 'Việt Nam chính thức có Luật Trí tuệ nhân tạo (Báo Chính phủ)', url: 'https://baochinhphu.vn/viet-nam-chinh-thuc-co-luat-tri-tue-nhan-tao-ai-102251210164948585.htm', note: 'Tiếng Việt, tóm tắt các điểm chính của luật' },
@@ -194,7 +175,7 @@ const lessons = {
       { title: 'Attention Is All You Need (bài báo Transformer, 2017)', url: 'https://arxiv.org/abs/1706.03762', note: 'Tiếng Anh, bài báo gốc, chỉ cần đọc phần tóm tắt' }
     ],
     video: { id: 'd95J8yzvjbQ', title: 'The Thinking Game | Full documentary | Tribeca Film Festival official selection', channel: 'Google DeepMind', lang: 'en', minutes: 84 },
-    updated: '2026-09'
+    updated: '2026-12'
   },
 
   // ================================================================
@@ -207,7 +188,8 @@ const lessons = {
       'Vẽ được mối quan hệ giữa AI, Machine Learning và Deep Learning',
       'Hiểu sự khác nhau giữa lập trình bằng luật và học từ dữ liệu',
       'Biết ba kiểu học máy cơ bản: có giám sát, không giám sát, tăng cường',
-      'Hiểu mạng nơ-ron và AI tạo sinh nằm ở đâu trong bức tranh'
+      'Hiểu mạng nơ-ron và AI tạo sinh nằm ở đâu trong bức tranh',
+      'Chọn được luật cố định, học máy, AI tạo sinh hay để người làm cho một việc cụ thể'
     ],
     blocks: [
       { type: 'h', text: 'Ba vòng tròn lồng nhau' },
@@ -229,7 +211,7 @@ const lessons = {
         ['Hợp với', 'Việc có luật rõ ràng: tính lương, tính thuế', 'Việc khó mô tả thành luật: nhận diện khuôn mặt, hiểu giọng nói']
       ] },
       { type: 'example', title: 'Lọc thư rác (spam): hai cách làm', text: 'Cách cũ: viết luật "nếu thư có chữ <em>trúng thưởng</em> hoặc <em>khuyến mãi 90%</em> thì là spam". Kẻ gửi spam chỉ cần viết "tr.ú.n.g th.ư.ở.n.g" là qua mặt. Cách học máy: đưa cho máy hàng triệu thư đã được người dùng đánh dấu "spam" hoặc "không spam". Máy tự phát hiện hàng nghìn dấu hiệu tinh vi (người gửi, cấu trúc, đường link, cách viết...) và tiếp tục cập nhật khi có thư mới bị báo cáo. Đó là lý do hộp thư Gmail của bạn ngày nay hiếm khi lọt spam.' },
-      { type: 'p', text: 'Andrew Ng, trong khóa <em>AI for Everyone</em>, mô tả phần lớn giá trị của học máy hiện nay đến từ việc học một ánh xạ đơn giản <strong>từ A sang B</strong>: đầu vào A, đầu ra B. Ảnh khuôn mặt → có phải chủ máy không (Face ID). Email → spam hay không. Câu tiếng Anh → câu tiếng Việt (Google Dịch). Thông tin chuyến đi → giá cước và thời gian đến (Grab).' },
+      { type: 'p', text: 'Khung <strong>từ A sang B</strong> ở [[t1-b5]] chính là cách nói ngắn của học máy: máy học cách đi từ đầu vào A đến đầu ra B. Ảnh khuôn mặt → có phải chủ máy không (Face ID). Email → spam hay không. Câu tiếng Anh → câu tiếng Việt (Google Dịch). Thông tin chuyến đi → giá cước và thời gian đến (Grab).' },
 
       { type: 'h', text: 'Ba kiểu học máy cơ bản' },
       { type: 'table', head: ['Kiểu học', 'Cách học', 'Ví dụ'], rows: [
@@ -247,34 +229,26 @@ const lessons = {
 
       { type: 'h', text: 'Còn AI tạo sinh và ChatGPT nằm ở đâu?' },
       { type: 'p', text: '<strong>AI tạo sinh</strong> (generative AI) là nhóm mô hình học sâu có khả năng <em>tạo ra nội dung mới</em>: văn bản, hình ảnh, âm thanh, video, code. <strong>Mô hình ngôn ngữ lớn</strong> (Large Language Model, LLM) như mô hình đứng sau ChatGPT, Gemini hay Claude là một dạng AI tạo sinh chuyên về ngôn ngữ, được xây dựng trên kiến trúc Transformer và huấn luyện trên lượng văn bản khổng lồ.' },
-      { type: 'p', text: 'Về cốt lõi, một LLM được huấn luyện để <strong>dự đoán từ tiếp theo</strong> trong một đoạn văn. Làm điều đó ở quy mô cực lớn, mô hình học được ngữ pháp, kiến thức phổ thông và cả cách lập luận ở mức nhất định. Sau đó, mô hình còn được tinh chỉnh thêm, trong đó có dùng <strong>học tăng cường</strong>. Các <strong>mô hình suy luận</strong> (reasoning model) xuất hiện từ năm 2024, như o1 của OpenAI hay DeepSeek-R1, được huấn luyện bằng học tăng cường để "nghĩ" từng bước trước khi trả lời. Nghĩa là cả ba kiểu học bạn vừa gặp đều góp mặt trong một chatbot hiện đại. Bạn sẽ tìm hiểu kỹ ở các tầng sau.' },
-      { type: 'p', text: 'Tóm lại, nếu vẽ tiếp các vòng tròn: AI ⊃ Học máy ⊃ Học sâu ⊃ AI tạo sinh ⊃ Mô hình ngôn ngữ lớn.' }
+      { type: 'p', text: 'Về cốt lõi, một LLM được huấn luyện để <strong>dự đoán từ tiếp theo</strong> trong một đoạn văn. Làm điều đó ở quy mô cực lớn, mô hình học được ngữ pháp, kiến thức phổ thông và cả cách lập luận ở mức nhất định. Sau đó, mô hình còn được tinh chỉnh thêm, trong đó có dùng <strong>học tăng cường</strong>. Các <strong>mô hình suy luận</strong> (reasoning model) xuất hiện từ năm 2024, như o1 của OpenAI hay DeepSeek-R1, được huấn luyện bằng học tăng cường để "nghĩ" từng bước trước khi trả lời. Nghĩa là nhiều kiểu học cùng góp mặt trong một chatbot hiện đại. Bạn sẽ mở từng phần ra xem ở [[t4]].' },
+      { type: 'p', text: 'Tóm lại, nếu vẽ tiếp các vòng tròn, từ ngoài vào trong: AI, học máy, học sâu, AI tạo sinh, mô hình ngôn ngữ lớn.' },
+
+      { type: 'h', text: 'Chọn luật, học máy, AI tạo sinh hay để người làm?' },
+      { type: 'p', text: 'Biết ba vòng tròn để làm gì? Để không dùng búa tạ đập ruồi. Khi có một việc cần làm, bạn có bốn lựa chọn, và lựa chọn rẻ nhất làm được việc thường là lựa chọn đúng:' },
+      { type: 'table', head: ['Cách làm', 'Hợp khi', 'Cần có', 'Điểm yếu'], rows: [
+        ['<strong>Luật cố định</strong>', 'Nói được quy tắc trong vài câu và quy tắc ít đổi: miễn phí giao cho đơn trên 500 nghìn', 'Người hiểu nghiệp vụ', 'Trường hợp chưa viết ra thì bó tay'],
+        ['<strong>Học máy</strong>', 'Có quy luật nhưng khó nói thành lời, kết quả là một con số hoặc một nhãn: đơn nào dễ bị hoàn', 'Nhiều ví dụ cũ kèm kết quả thật', 'Luôn có tỷ lệ sai, phải theo dõi khi thực tế thay đổi'],
+        ['<strong>AI tạo sinh</strong>', 'Đầu vào hoặc đầu ra là câu chữ tự do: đọc tin nhắn, viết nháp, tóm tắt', 'Hướng dẫn rõ và cách kiểm tra', 'Có thể bịa, mỗi lần chạy một khác, trả tiền theo lượng dùng'],
+        ['<strong>Để người làm</strong>', 'Cần quan hệ, thương lượng, chịu trách nhiệm, hoặc việc hiếm đến mức không đáng tự động hóa', 'Thời gian', 'Chậm, khó mở rộng']
+      ] },
+      { type: 'example', title: 'Một đơn hàng qua tin nhắn: cả bốn cách cùng làm', text: 'Khách nhắn: "cho e 2 ao size m mau den giao ve 15 ngo 42 nhe". AI tạo sinh bóc ra món, số lượng, cỡ, màu, địa chỉ. Luật cố định kiểm tra có đủ số điện thoại 10 chữ số chưa, thiếu thì hỏi lại. Học máy ước lượng đơn này có dễ bị hoàn không, dựa trên các đơn cũ. Người bán gọi điện cho đơn giá trị lớn. Hệ thống tốt hiếm khi chỉ dùng một cách.' },
+      { type: 'callout', tone: 'tip', title: 'Thứ tự nên thử', text: 'Luật trước, vì rẻ, chạy tức thì và kiểm tra được từng dòng. Luật không kham nổi thì xét hai câu: có dữ liệu cũ kèm kết quả không (học máy), hay việc xoay quanh câu chữ (AI tạo sinh)? Việc mà sai thì không ai gánh nổi, để người quyết định.' }
     ],
     keyPoints: [
       'AI chứa học máy, học máy chứa học sâu: ba vòng tròn lồng nhau, không phải ba thứ ngang hàng.',
       'Lập trình truyền thống: người viết luật. Học máy: máy tự rút ra luật (mô hình) từ ví dụ.',
       'Ba kiểu học máy: có giám sát (có đáp án), không giám sát (tự tìm nhóm), tăng cường (thử sai và nhận thưởng).',
-      'Học sâu dùng mạng nơ-ron nhiều lớp; AI tạo sinh và mô hình ngôn ngữ lớn như ChatGPT là một nhánh của học sâu.'
-    ],
-    quiz: [
-      {
-        q: 'Phát biểu nào về quan hệ giữa AI, học máy và học sâu là đúng?',
-        options: ['Học máy chứa AI, AI chứa học sâu', 'Mọi hệ thống AI đều dùng học sâu', 'Học sâu là một phần của học máy, học máy là một phần của AI', 'Ba khái niệm này là một, chỉ khác tên gọi'],
-        answer: 2,
-        explain: 'Đây là quan hệ lồng nhau: AI ⊃ học máy ⊃ học sâu. Có hệ thống AI không dùng học máy, như hệ chuyên gia viết bằng luật.'
-      },
-      {
-        q: 'Một cửa hàng muốn chia khách hàng thành các nhóm có thói quen mua sắm giống nhau, nhưng không có sẵn nhãn nhóm nào. Kiểu học máy nào phù hợp nhất?',
-        options: ['Học tăng cường', 'Học không giám sát', 'Học có giám sát', 'Lập trình bằng luật cố định'],
-        answer: 1,
-        explain: 'Khi dữ liệu không có đáp án và mục tiêu là tìm ra các nhóm tự nhiên, ta dùng học không giám sát (ví dụ phân cụm).'
-      },
-      {
-        q: 'Điểm khác biệt cốt lõi giữa học máy và lập trình truyền thống là gì?',
-        options: ['Học máy tự rút ra quy luật từ ví dụ, thay vì con người viết tay từng luật', 'Học máy luôn chạy nhanh hơn', 'Học máy không cần dữ liệu', 'Lập trình truyền thống không dùng máy tính'],
-        answer: 0,
-        explain: 'Trong học máy, ta cung cấp dữ liệu kèm đáp án mẫu và máy tự tìm ra mô hình. Học máy thực ra rất cần dữ liệu, và không nhất thiết nhanh hơn.'
-      }
+      'Học sâu dùng mạng nơ-ron nhiều lớp; AI tạo sinh và mô hình ngôn ngữ lớn như ChatGPT là một nhánh của học sâu.',
+      'Chọn cách rẻ nhất làm được việc: luật trước, rồi mới tới học máy hoặc AI tạo sinh. Việc cần người chịu trách nhiệm thì để người quyết định.'
     ],
     resources: [
       { title: 'AI for Everyone (Andrew Ng, DeepLearning.AI)', url: 'https://www.deeplearning.ai/courses/ai-for-everyone/', note: 'Tiếng Anh (có phụ đề), không cần kỹ thuật, có thể học miễn phí' },
@@ -283,19 +257,20 @@ const lessons = {
       { title: 'Google Machine Learning Crash Course', url: 'https://developers.google.com/machine-learning/crash-course', note: 'Tiếng Anh, miễn phí; khi bạn muốn đi sâu hơn vào học máy' }
     ],
     video: { id: 'qYNweeDHiyU', title: 'AI, Machine Learning, Deep Learning and Generative AI Explained', channel: 'IBM Technology', lang: 'en', minutes: 10 },
-    updated: '2026-09'
+    updated: '2026-12'
   },
 
   // ================================================================
   // t1-b4: AI hẹp, AI tổng quát và những lầm tưởng
   // ================================================================
   't1-b4': {
-    duration: 15,
+    duration: 14,
     summary: 'Phân biệt AI hẹp và AI tổng quát (AGI), hiểu AI hôm nay làm được gì và không làm được gì, và gỡ bỏ những lầm tưởng phổ biến.',
     goals: [
       'Phân biệt AI hẹp (ANI) và AI tổng quát (AGI)',
       'Biết một số cách ước lượng việc gì AI làm tốt, việc gì còn khó',
       'Nhận diện và phản biện được các lầm tưởng phổ biến về AI',
+      'Chỉ ra được chỗ nói quá trong một bản tin AI',
       'Nắm được các quan điểm chính trong tranh luận về AGI hiện nay',
       'Có thái độ cân bằng: không quá sợ hãi, không quá thần thánh hóa AI'
     ],
@@ -309,7 +284,7 @@ const lessons = {
         ['Ví dụ', 'Face ID, lọc spam, gợi ý video TikTok, tính giá cước Grab, loa thông minh', 'Các robot trong phim khoa học viễn tưởng']
       ] },
       { type: 'p', text: 'Andrew Ng chỉ ra một điểm quan trọng: những tiến bộ rất nhanh của AI hẹp khiến nhiều người lầm tưởng AI tổng quát cũng đang tiến nhanh tương tự. Thực tế, giỏi một việc hẹp không có nghĩa là gần với trí tuệ tổng quát.' },
-      { type: 'callout', tone: 'note', title: 'Còn các chatbot như ChatGPT thì sao?', text: 'Các mô hình ngôn ngữ lớn làm được <em>rất nhiều việc khác nhau</em>: viết, dịch, tóm tắt, lập trình, giải thích. Vì vậy chúng tổng quát hơn nhiều so với AI hẹp truyền thống, và đang có tranh luận sôi nổi về việc chúng gần AGI đến đâu. Tuy vậy, chúng vẫn mắc lỗi cơ bản, trí nhớ dài hạn còn hạn chế, và không học liên tục từ trải nghiệm như con người. Hãy coi đây là một câu hỏi mở, và cẩn trọng với những lời khẳng định chắc nịch từ cả hai phía. Mục cuối bài sẽ tóm tắt cuộc tranh luận hiện nay.' },
+      { type: 'callout', tone: 'note', title: 'Còn các chatbot như ChatGPT thì sao?', text: 'Các mô hình ngôn ngữ lớn làm được <em>rất nhiều việc khác nhau</em>: viết, dịch, tóm tắt, lập trình, giải thích. Vì vậy chúng tổng quát hơn nhiều so với AI hẹp truyền thống, và đang có tranh luận sôi nổi về việc chúng gần AGI đến đâu. Tuy vậy, chúng vẫn mắc lỗi cơ bản, trí nhớ dài hạn còn hạn chế, và không học liên tục từ trải nghiệm như con người. Hãy coi đây là một câu hỏi mở. Mục cuối bài tóm tắt cuộc tranh luận hiện nay.' },
 
       { type: 'h', text: 'AI hôm nay làm tốt những gì?' },
       { type: 'p', text: 'Không có quy tắc nào chính xác tuyệt đối, nhưng có một vài dấu hiệu cho thấy một bài toán hợp với AI (đặc biệt là học máy):' },
@@ -329,14 +304,25 @@ const lessons = {
         '<strong>Trách nhiệm và phán xét giá trị:</strong> quyết định liên quan đến đạo đức, luật pháp, sinh mạng vẫn cần con người chịu trách nhiệm.',
         '<strong>Giải thích lý do:</strong> nhiều mô hình học sâu giống "hộp đen", khó giải thích vì sao ra kết quả đó.'
       ] },
-      { type: 'example', title: 'Chatbot "bịa" một cách tự tin', text: 'Bạn hỏi chatbot: "Cho tôi 3 bài báo khoa học về nông nghiệp lúa ở Đồng bằng sông Cửu Long." Nó có thể trả về ba tiêu đề, tên tác giả, năm xuất bản nghe rất hợp lý, nhưng khi tra thì không tồn tại. Hiện tượng này gọi là <strong>ảo giác</strong> (hallucination). Nó xảy ra vì mô hình được huấn luyện để tạo ra văn bản nghe hợp lý, chứ không có cơ chế tự kiểm chứng sự thật. Luôn kiểm tra lại thông tin quan trọng.' },
+      { type: 'example', title: 'Chatbot "bịa" một cách tự tin', text: 'Bạn hỏi chatbot: "Cho tôi 3 bài báo khoa học về nông nghiệp lúa ở Đồng bằng sông Cửu Long." Nó có thể trả về ba tiêu đề, tên tác giả, năm xuất bản nghe rất hợp lý, nhưng khi tra thì không tồn tại. Hiện tượng này gọi là <strong>ảo giác</strong> (hallucination). Nó xảy ra vì mô hình được huấn luyện để tạo ra văn bản nghe hợp lý, chứ không có cơ chế tự kiểm chứng sự thật. Cách tìm ra chỗ bịa và phòng tránh nằm ở [[t2-b4]].' },
 
       { type: 'h', text: 'Những lầm tưởng phổ biến về AI' },
       { type: 'callout', tone: 'warn', title: 'Lầm tưởng 1: "AI hiểu và có cảm xúc như người"', text: 'Chatbot có thể viết "Tôi rất vui được giúp bạn", nhưng đó là mẫu ngôn ngữ học được từ dữ liệu. Không có bằng chứng khoa học nào cho thấy các hệ thống AI hiện nay có ý thức hay cảm xúc.' },
       { type: 'callout', tone: 'warn', title: 'Lầm tưởng 2: "AI luôn khách quan vì nó là máy"', text: 'AI học từ dữ liệu do con người tạo ra, nên có thể mang theo thiên kiến (bias) trong dữ liệu. Ví dụ, một hệ thống sàng lọc hồ sơ xin việc học từ lịch sử tuyển dụng thiên lệch sẽ lặp lại chính thiên lệch đó.' },
       { type: 'callout', tone: 'warn', title: 'Lầm tưởng 3: "AI sẽ sớm thay thế hoàn toàn con người"', text: 'AI thường tự động hóa <em>từng nhiệm vụ</em> (task) chứ hiếm khi thay trọn <em>một công việc</em> (job), vì mỗi công việc gồm nhiều nhiệm vụ khác nhau. Nhiều nghề sẽ thay đổi, một số việc sẽ mất đi và việc mới xuất hiện. Người biết dùng AI tốt thường có lợi thế hơn người không dùng.' },
-      { type: 'callout', tone: 'warn', title: 'Lầm tưởng 4: "AI là phép màu, chỉ dành cho chuyên gia"', text: 'Như bạn đã thấy ở bài 3, cốt lõi của phần lớn AI là học quy luật từ dữ liệu. Không cần là nhà toán học, bạn vẫn có thể hiểu và dùng AI hiệu quả. Đó chính là mục tiêu của khóa học này.' },
+      { type: 'callout', tone: 'warn', title: 'Lầm tưởng 4: "AI là phép màu, chỉ dành cho chuyên gia"', text: 'Như bạn đã thấy ở [[t1-b3]], cốt lõi của phần lớn AI là học quy luật từ dữ liệu. Không cần là nhà toán học, bạn vẫn có thể hiểu và dùng AI hiệu quả. Đó chính là mục tiêu của khóa học này.' },
       { type: 'analogy', text: 'Hãy nghĩ về AI hiện nay như một thực tập sinh cực kỳ nhanh nhẹn, đã đọc rất nhiều sách, làm việc không biết mệt, nhưng đôi khi tự tin nói sai, thiếu kinh nghiệm thực tế và không chịu trách nhiệm thay bạn. Bạn sẽ giao việc cho thực tập sinh này, nhưng vẫn phải kiểm tra kết quả trước khi gửi cho sếp.' },
+
+      { type: 'h', text: 'Năm chỗ hay nói quá trong tin về AI' },
+      { type: 'p', text: 'Phần lớn bản tin AI không bịa. Chúng đúng ở số liệu và sai ở chỗ suy ra từ số liệu. Đọc tin nào cũng rà năm chỗ này:' },
+      { type: 'table', head: ['Tin viết', 'Hỏi lại', 'Vì sao'], rows: [
+        ['"Chính xác 99%"', 'Đúng trên tập nào? Bỏ sót bao nhiêu ca quan trọng?', 'Nếu 1.000 người chỉ có 10 người bệnh, máy cứ nói "không bệnh" với tất cả cũng đúng 99% mà vô dụng'],
+        ['"AI đã giỏi hơn bác sĩ"', 'So với ai, trong điều kiện nào?', 'Thắng một bài kiểm tra trên ảnh có sẵn không phải là khám được bệnh nhân'],
+        ['"Áp dụng được ngay cho mọi nơi"', 'Đã thử ở bao nhiêu nơi khác nhau?', 'Đổi máy chụp, đổi vùng miền là kết quả có thể tụt'],
+        ['"Nghề X sẽ biến mất"', 'AI làm được nhiệm vụ nào trong nghề đó?', 'Một nghề gồm hàng chục nhiệm vụ, làm được một vài cái chưa phải làm được cả nghề'],
+        ['"AI hiểu", "AI muốn", "AI lo lắng"', 'Bỏ chữ đó đi, câu còn lại nói gì?', 'Gán cảm xúc cho máy làm tin hấp dẫn hơn, không làm nó đúng hơn']
+      ] },
+      { type: 'example', title: 'Cùng một nghiên cứu, hai dòng tít', text: 'Nghiên cứu: phần mềm phân loại nốt ruồi đúng 88% trên 1.500 ảnh da sáng màu, chưa thử trên da sẫm màu. Tít A: "AI chẩn đoán ung thư da vượt bác sĩ". Tít B: "Phần mềm phân loại ảnh nốt ruồi đúng 88%, chưa thử trên da sẫm màu". Tít A sai ở ba chỗ: phân loại ảnh thành chẩn đoán, không có so sánh nào với bác sĩ, và giấu mất giới hạn lớn nhất.' },
 
       { type: 'h', text: 'Tranh luận về AGI hiện nay (2025–2026)' },
       { type: 'p', text: 'Từ khi có mô hình suy luận và tác tử AI, câu hỏi "AGI bao giờ đến?" trở nên nóng hơn bao giờ hết. Điều quan trọng đầu tiên cần biết: mọi người <em>không dùng chung một định nghĩa</em>. Nhóm nghiên cứu Google DeepMind từng đề xuất chia AGI thành nhiều <strong>cấp độ</strong> theo độ giỏi, độ rộng và mức tự chủ, thay vì coi AGI là một vạch đích duy nhất. Nhiều bất đồng thực chất là bất đồng về định nghĩa.' },
@@ -355,33 +341,13 @@ const lessons = {
       'Chatbot có thể "ảo giác": tạo ra thông tin nghe hợp lý nhưng sai. Luôn kiểm chứng thông tin quan trọng.',
       'AI không có cảm xúc, không tự động khách quan, và thường tự động hóa từng nhiệm vụ chứ hiếm khi thay trọn một nghề.'
     ],
-    quiz: [
-      {
-        q: 'Ví dụ nào là AI hẹp (ANI)?',
-        options: ['Một robot tự học mọi nghề như con người', 'Hệ thống gợi ý video trên TikTok', 'Một AI có ý thức và cảm xúc riêng', 'Không có ví dụ nào, AI hẹp chưa tồn tại'],
-        answer: 1,
-        explain: 'Hệ thống gợi ý video làm tốt một nhiệm vụ cụ thể, đúng nghĩa AI hẹp. AI tổng quát hay AI có ý thức vẫn chưa tồn tại.'
-      },
-      {
-        q: 'Chatbot đưa ra tên một cuốn sách kèm tác giả nghe rất hợp lý, nhưng thực tế cuốn sách không tồn tại. Hiện tượng này gọi là gì?',
-        options: ['Quá khớp (overfitting)', 'Học tăng cường', 'Mùa đông AI', 'Ảo giác (hallucination)'],
-        answer: 3,
-        explain: 'Ảo giác là khi mô hình tạo ra thông tin nghe hợp lý nhưng sai hoặc bịa đặt, vì nó được huấn luyện để tạo văn bản trôi chảy chứ không tự kiểm chứng sự thật.'
-      },
-      {
-        q: 'Vì sao nói "AI luôn khách quan vì nó là máy" là một lầm tưởng?',
-        options: ['Vì AI học từ dữ liệu do con người tạo ra và có thể mang theo thiên kiến trong dữ liệu đó', 'Vì máy tính hay bị hỏng', 'Vì AI cố ý lừa người dùng', 'Vì AI không dùng dữ liệu'],
-        answer: 0,
-        explain: 'Nếu dữ liệu huấn luyện phản ánh thiên lệch trong xã hội, mô hình có thể học và khuếch đại chính thiên lệch đó.'
-      }
-    ],
     resources: [
       { title: 'International AI Safety Report 2026', url: 'https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026', note: 'Tiếng Anh (có bản dịch các ngôn ngữ LHQ), miễn phí; đánh giá năng lực và rủi ro AI bởi hơn 100 chuyên gia' },
       { title: 'Levels of AGI for Operationalizing Progress on the Path to AGI (Google DeepMind)', url: 'https://arxiv.org/abs/2311.02462', note: 'Tiếng Anh, bài báo đề xuất các cấp độ AGI' },
       { title: 'AI for Everyone (Coursera, Andrew Ng)', url: 'https://www.coursera.org/learn/ai-for-everyone', note: 'Tiếng Anh (có phụ đề), tuần 1 nói về ANI, AGI và giới hạn của AI' }
     ],
     video: { id: 'kMUdrUP-QCs', title: 'The Transformative Potential of AGI — and When It Might Arrive | Shane Legg and Chris Anderson | TED', channel: 'TED', lang: 'en', minutes: 16 },
-    updated: '2026-09'
+    updated: '2026-12'
   },
 
   // ================================================================
@@ -394,7 +360,8 @@ const lessons = {
       'Nhận diện được các ứng dụng AI quen thuộc trong đời sống hằng ngày',
       'Hiểu sơ lược mỗi ứng dụng học từ dữ liệu gì và dự đoán điều gì',
       'Nhận thức được mặt trái: quyền riêng tư, bong bóng lọc, lừa đảo deepfake',
-      'Tự phân tích một ứng dụng bất kỳ theo khung "đầu vào → đầu ra → dữ liệu"'
+      'Tự phân tích một ứng dụng bất kỳ theo khung "đầu vào, đầu ra, dữ liệu"',
+      'Chọn được mức kiểm soát phù hợp với cái giá khi AI sai'
     ],
     blocks: [
       { type: 'h', text: 'Một ngày của bạn, qua lăng kính AI' },
@@ -405,7 +372,7 @@ const lessons = {
         { title: '7:30 Đặt xe đi làm', text: 'Grab ước tính thời gian đến, đề xuất giá cước, ghép tài xế gần nhất. Google Maps dự báo kẹt xe dựa trên dữ liệu di chuyển của rất nhiều người.' },
         { title: '9:00 Mở hộp thư', text: 'Gmail tự đẩy thư rác và thư lừa đảo vào mục Spam, phân loại thư quảng cáo sang tab riêng, gợi ý câu trả lời ngắn.' },
         { title: '12:00 Mua sắm giờ nghỉ trưa', text: 'Shopee, Lazada, Tiki gợi ý "Có thể bạn cũng thích"; ô tìm kiếm tự hiểu dù bạn gõ sai chính tả hay gõ không dấu.' },
-        { title: '12:30 Chuyển khoản trả tiền nhà', text: 'Từ 1/7/2024, theo Quyết định 2345/QĐ-NHNN, chuyển khoản trên 10 triệu đồng (hoặc khi tổng trong ngày vượt 20 triệu) phải xác thực sinh trắc học. Ứng dụng ngân hàng so khuôn mặt bạn trước camera với dữ liệu sinh trắc học đã đăng ký: đây chính là AI nhận diện khuôn mặt trong một việc rất đời thường.' },
+        { title: '12:30 Chuyển khoản trả tiền nhà', text: 'Từ 1/7/2024, chuyển khoản trên 10 triệu đồng một lần, hoặc khi tổng trong ngày vượt 20 triệu, phải xác thực sinh trắc học (Quyết định 2345/QĐ-NHNN, nội dung sau đó được đưa vào Thông tư 50/2024/TT-NHNN). Ứng dụng ngân hàng so khuôn mặt bạn trước camera với dữ liệu sinh trắc học đã đăng ký: đây chính là AI nhận diện khuôn mặt trong một việc rất đời thường.' },
         { title: '14:00 Hỏi thủ tục hành chính', text: 'Thay vì gọi điện hỏi, bạn mở ứng dụng VNeID, vào mục cẩm nang và chọn "Trợ lý AI" để hỏi cần giấy tờ gì. Nhiều địa phương, như Hà Nội với ứng dụng iHanoi và Zalo OA, cũng dùng trợ lý ảo AI hướng dẫn dịch vụ công.' },
         { title: '15:00 Đọc tài liệu tiếng Anh', text: 'Google Dịch dịch cả đoạn văn, thậm chí dịch trực tiếp chữ trong ảnh chụp qua camera. Hoặc bạn nhờ một chatbot như ChatGPT, Gemini, Claude tóm tắt và giải thích lại bằng tiếng Việt.' },
         { title: '20:00 Giải trí buổi tối', text: 'Netflix, Spotify, Zing MP3 đề xuất phim, bài hát hợp gu. Bạn hỏi trợ lý giọng nói "Ngày mai trời có mưa không?"' }
@@ -413,7 +380,7 @@ const lessons = {
       { type: 'callout', tone: 'tip', title: 'Thử ngay', text: 'Mở ứng dụng Ảnh (Photos) trên điện thoại và gõ tìm "chó", "biển" hoặc "bánh sinh nhật". Điện thoại tìm ra ảnh dù bạn chưa từng gắn nhãn. Đó là nhận dạng hình ảnh bằng học sâu, chạy ngay trong túi bạn.' },
 
       { type: 'h', text: 'Bên trong vài ứng dụng quen thuộc' },
-      { type: 'p', text: 'Nhớ lại khung "A → B" của Andrew Ng ở bài 3. Hầu hết các ứng dụng trên đều có thể mô tả bằng ba câu hỏi: <em>đầu vào là gì, đầu ra là gì, học từ dữ liệu nào?</em>' },
+      { type: 'p', text: 'Andrew Ng, trong khóa <em>AI for Everyone</em>, gợi ý một cách nhìn đơn giản: phần lớn AI đang tạo ra giá trị đều học cách đi <strong>từ A sang B</strong>, đưa vào A thì trả ra B. Vì vậy hầu hết các ứng dụng trên đều mô tả được bằng ba câu hỏi: <em>đầu vào là gì, đầu ra là gì, học từ dữ liệu nào?</em>' },
       { type: 'table', head: ['Ứng dụng', 'Đầu vào (A)', 'Đầu ra (B)', 'Học từ dữ liệu gì?'], rows: [
         ['Lọc spam Gmail', 'Nội dung, người gửi, đường link trong thư', 'Spam hay không', 'Hàng triệu thư người dùng đã đánh dấu'],
         ['Gợi ý sản phẩm Shopee', 'Lịch sử xem, tìm kiếm, mua của bạn', 'Danh sách sản phẩm bạn có thể thích', 'Hành vi mua sắm của rất nhiều người dùng'],
@@ -436,6 +403,21 @@ const lessons = {
       ] },
       { type: 'callout', tone: 'note', title: 'AI tạo sinh phổ biến nhanh chưa từng thấy', text: 'Theo báo cáo AI Index 2026 của Đại học Stanford, AI tạo sinh được khoảng một nửa dân số thế giới sử dụng chỉ trong khoảng ba năm kể từ khi ChatGPT ra mắt. Tại Việt Nam, Luật Trí tuệ nhân tạo có hiệu lực từ 1/3/2026 đặt ra khung quản lý theo mức rủi ro cho các ứng dụng này.' },
 
+      { type: 'h', text: 'Sai thì mất gì? Bốn mức kiểm soát' },
+      { type: 'p', text: 'Mọi hệ thống trong bảng trên đều có lúc sai. Gợi ý nhầm một bài hát thì bạn bấm bỏ qua. Nhận nhầm khuôn mặt khi chuyển tiền thì mất tiền thật. Vì vậy câu hỏi quan trọng nhất khi dùng AI không phải là "nó giỏi không" mà là <strong>"nó sai thì mất gì"</strong>. Hỏi ba ý:' },
+      { type: 'list', items: [
+        '<strong>Thiệt hại:</strong> phiền một chút, mất thời gian, mất tiền, hay hại đến người khác?',
+        '<strong>Sửa lại:</strong> làm lại được ngay, hay đã gửi đi, đã uống vào, đã chuyển khoản rồi thì thôi?',
+        '<strong>Phát hiện:</strong> có ai nhận ra chỗ sai trước khi nó gây hại không?'
+      ] },
+      { type: 'table', caption: 'Bốn mức kiểm soát', head: ['Mức', 'Dùng khi', 'Ví dụ'], rows: [
+        ['<strong>AI tự làm</strong>', 'Sai thì phiền nhỏ, bạn thấy ngay và sửa được', 'Gợi ý bài hát, gom ảnh theo khuôn mặt, đoán từ khi gõ'],
+        ['<strong>AI làm, người xem lại một phần</strong>', 'Việc rất nhiều, từng lỗi thì nhỏ, nhưng sai lặp lại hàng loạt thì đáng lo', 'Gắn nhãn hàng nghìn phản hồi để làm báo cáo: mỗi tuần xem lại 50 cái ngẫu nhiên'],
+        ['<strong>AI đề xuất, người duyệt từng việc</strong>', 'Sai thì mất tiền, mất khách hoặc ảnh hưởng người khác, và người duyệt đủ hiểu để bắt lỗi', 'Báo giá, thư trả lời khiếu nại, lệnh chuyển tiền'],
+        ['<strong>Không giao cho AI</strong>', 'Hậu quả nặng, khó đảo ngược, cần một con người chịu trách nhiệm quyết định', 'Kê đơn thuốc cho người nhà, cho ai đó nghỉ việc dựa trên điểm máy chấm']
+      ] },
+      { type: 'callout', tone: 'warn', title: 'Duyệt cho có thì bằng không duyệt', text: 'Khi AI đúng 95% số lần, người duyệt rất dễ quen tay bấm "đồng ý" mà không đọc. Muốn duyệt thật, hãy bắt người duyệt điền một con số hoặc đối chiếu với một nguồn khác, đừng chỉ cho một nút bấm.' },
+
       { type: 'h', text: 'Mặt trái cần tỉnh táo' },
       { type: 'p', text: 'AI mang lại tiện lợi, nhưng bạn cũng nên hiểu những rủi ro đi kèm:' },
       { type: 'list', items: [
@@ -446,33 +428,14 @@ const lessons = {
       ] },
       { type: 'callout', tone: 'warn', title: 'Cảnh giác cuộc gọi video "người quen" vay tiền', text: 'Nếu nhận được cuộc gọi video hình ảnh mờ, ngắn, từ người thân hay bạn bè nhờ chuyển tiền gấp, hãy gọi lại bằng số điện thoại quen thuộc hoặc hỏi một câu chỉ hai người biết trước khi làm bất cứ điều gì. Dấu hiệu đáng ngờ thường gặp: cuộc gọi chỉ vài giây, khuôn mặt ít biểu cảm, da và ánh sáng không tự nhiên, tiếng không khớp khẩu hình, rồi viện cớ "sóng yếu" để cúp máy. Hình ảnh và giọng nói giờ đây có thể bị làm giả.' },
       { type: 'analogy', text: 'Hãy coi các hệ thống gợi ý như một người bán hàng rất tinh ý ở chợ: nhớ bạn hay mua gì, luôn bày sẵn món bạn thích. Rất tiện, nhưng người bán ấy cũng muốn bạn mua nhiều hơn. Biết điều đó, bạn sẽ tận dụng được sự tiện lợi mà vẫn giữ quyền tự quyết.' },
-      { type: 'callout', tone: 'tip', title: 'Bài tập nhỏ trước khi sang Tầng 2', text: 'Chọn ba ứng dụng bạn dùng nhiều nhất. Với mỗi ứng dụng, hãy viết ra: (1) tính năng nào có thể dùng AI, (2) đầu vào và đầu ra của nó, (3) nó có thể học từ dữ liệu gì của bạn. Bạn sẽ bất ngờ về số lượng AI mình đang dùng mỗi ngày.' }
+      { type: 'callout', tone: 'tip', title: 'Thử trên điện thoại của bạn', text: 'Chọn ba ứng dụng bạn dùng nhiều nhất. Với mỗi ứng dụng, viết ra tính năng nào có thể dùng AI, đầu vào và đầu ra của nó, và nó học từ dữ liệu gì của bạn. Ghi vào phần ghi chú cuối bài, bạn sẽ dùng lại ở dự án của chương này.' }
     ],
     keyPoints: [
       'AI đã có mặt trong đời sống hằng ngày từ lâu: Face ID, lọc spam, gợi ý sản phẩm, Google Maps, Grab, Google Dịch, trợ lý giọng nói.',
       'Có thể hiểu hầu hết ứng dụng AI qua ba câu hỏi: đầu vào là gì, đầu ra là gì, học từ dữ liệu nào.',
       'AI đang được dùng rộng rãi trong y tế, tài chính (xác thực sinh trắc học), nông nghiệp, giáo dục, giao thông, văn phòng và dịch vụ công (trợ lý AI trên VNeID).',
+      'Chọn mức kiểm soát theo cái giá khi sai: thiệt hại lớn không, sửa lại được không, có ai phát hiện kịp không.',
       'Cần tỉnh táo với rủi ro: quyền riêng tư, bong bóng lọc, lừa đảo deepfake và việc phụ thuộc quá mức vào AI.'
-    ],
-    quiz: [
-      {
-        q: 'Với tính năng lọc thư rác của Gmail, đâu là mô tả "đầu vào → đầu ra" đúng nhất?',
-        options: ['Đầu vào: nhãn spam; Đầu ra: nội dung thư', 'Đầu vào: số điện thoại của bạn; Đầu ra: danh bạ', 'Đầu vào: nội dung, người gửi, đường link của thư; Đầu ra: spam hay không', 'Đầu vào: mật khẩu Gmail; Đầu ra: thư mới'],
-        answer: 2,
-        explain: 'Hệ thống nhận thông tin về một bức thư (A) và dự đoán nó có phải spam hay không (B), dựa trên hàng triệu thư đã được người dùng đánh dấu.'
-      },
-      {
-        q: '"Bong bóng lọc" (filter bubble) là gì?',
-        options: ['Lỗi khiến ứng dụng bị treo', 'Tình trạng thuật toán gợi ý chỉ đưa những nội dung hợp sở thích, khiến bạn ít tiếp xúc quan điểm khác', 'Một loại virus máy tính', 'Tính năng chặn quảng cáo'],
-        answer: 1,
-        explain: 'Khi hệ thống gợi ý tối ưu cho những gì bạn thích xem, bạn dễ bị "bao bọc" trong một luồng thông tin một chiều.'
-      },
-      {
-        q: 'Bạn nhận cuộc gọi video ngắn, hình mờ, từ "người thân" nhờ chuyển tiền gấp. Cách xử lý an toàn nhất là gì?',
-        options: ['Chuyển ngay vì đã thấy mặt người thân', 'Gửi mã OTP để họ tự chuyển', 'Chuyển một nửa số tiền cho chắc', 'Gọi lại bằng số điện thoại quen thuộc hoặc hỏi câu chỉ hai người biết để xác minh'],
-        answer: 3,
-        explain: 'Công nghệ deepfake có thể giả mạo khuôn mặt và giọng nói. Luôn xác minh qua một kênh khác mà bạn chủ động liên hệ trước khi chuyển tiền, và không bao giờ đưa mã OTP cho người khác.'
-      }
     ],
     resources: [
       { title: 'Hướng dẫn sử dụng trợ lý ảo AI của Bộ Công an tra cứu thủ tục hành chính (Dân trí)', url: 'https://dantri.com.vn/cong-nghe/huong-dan-su-dung-tro-ly-ao-ai-cua-bo-cong-an-tra-cuu-thu-tuc-hanh-chinh-20250718030301447.htm', note: 'Tiếng Việt, cách dùng Trợ lý AI trên VNeID' },
@@ -481,7 +444,7 @@ const lessons = {
       { title: 'AI for Everyone (DeepLearning.AI)', url: 'https://www.deeplearning.ai/courses/ai-for-everyone/', note: 'Tiếng Anh (có phụ đề), nhiều ví dụ AI trong doanh nghiệp và đời sống' }
     ],
     video: { id: 'xWfoJaYqFdI', title: 'Deepfake AI: Cảnh giác khi kẻ lừa đảo ngụy trang hoàn hảo | VTV24', channel: 'VTV24', lang: 'vi', minutes: 8 },
-    updated: '2026-09'
+    updated: '2026-12'
   }
 
 };
